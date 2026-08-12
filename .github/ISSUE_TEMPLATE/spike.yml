@@ -1,0 +1,54 @@
+name: Спайк
+description: Исследование с одним вопросом, таймбоксом и удаляемым кодом
+title: "spike: "
+labels: ["type:spike"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спайк отвечает на **один** вопрос. Без записанного заранее критерия ответа
+        он превращается в бесконечное «разбираюсь с технологией».
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Вопрос
+      description: Один вопрос. Не «разобраться с X», а проверяемое утверждение.
+      placeholder: >
+        Выдерживает ли react-native-maps + supercluster 50 000 точек на бюджетном Android
+        без просадки ниже 55 FPS при панорамировании?
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterion
+    attributes:
+      label: Критерий ответа
+      description: Число или наблюдаемый факт. Пишется ДО экспериментов, иначе результат подгонится.
+      placeholder: "Медиана FPS ≥ 55 и p95 первого рендера ≤ 800 мс на Redmi Note 11."
+    validations:
+      required: true
+
+  - type: input
+    id: timebox
+    attributes:
+      label: Таймбокс, часов
+      description: Истёк — спайк заканчивается. «Нет ответа за N часов» тоже результат.
+      placeholder: "4"
+    validations:
+      required: true
+
+  - type: textarea
+    id: method
+    attributes:
+      label: Как собираемся мерить
+      description: Железо, версии, объём данных, количество прогонов
+
+  - type: checkboxes
+    id: done
+    attributes:
+      label: Завершение
+      options:
+        - label: Вывод записан в docs/spikes/
+        - label: Решено, нужен ли ADR по итогам
+        - label: Код спайка удалён

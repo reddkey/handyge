@@ -1,0 +1,70 @@
+name: Вертикальный срез
+description: Кусок функциональности от экрана до БД
+title: "slice: "
+labels: ["type:slice"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Срез идёт сквозь все слои. Если задача звучит как «сделать эндпоинт»
+        или «сверстать экран» — это не срез, а `type:chore`.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Цель
+      description: Что пользователь сможет сделать после этого среза, чего не мог раньше
+      placeholder: Клиент видит на карте мастеров своего района и открывает карточку.
+    validations:
+      required: true
+
+  - type: input
+    id: forecast
+    attributes:
+      label: Прогноз, часов
+      description: Записывается ДО начала. Задним числом не правится.
+      placeholder: "4"
+    validations:
+      required: true
+
+  - type: input
+    id: actual
+    attributes:
+      label: Факт, часов
+      description: Заполняется по завершении. Обе цифры переносятся в docs/estimates.csv
+      placeholder: заполнить в конце
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Что входит и что не входит
+      description: Границы. «Не входит» важнее — оно защищает от расползания.
+      value: |
+        Входит:
+        -
+
+        Не входит:
+        -
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Что может пойти не так
+      description: Незнакомая библиотека, подозрение на гонку, неясная совместимость с New Architecture
+
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      description: Полная версия — в CONTRIBUTING.md. Незакрытый пункт означает, что срез не готов.
+      options:
+        - label: Работает сквозь все слои, от экрана до БД
+        - label: Есть тест на главный сценарий
+        - label: Констрейнты и конкурентность проверены на реальном Postgres (если применимо)
+        - label: Миграция применяется на чистой базе и на базе с данными (если применимо)
+        - label: Контракт обновлён, api-client перегенерирован, CI не находит рассинхрона
+        - label: tsc в strict и линтер чистые
+        - label: ADR записан либо явно решено, что не нужен
+        - label: Прогноз и факт внесены в docs/estimates.csv

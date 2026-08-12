@@ -1,0 +1,29 @@
+name: Обвязка
+description: Инфраструктура, конфигурация, документация, рефакторинг
+title: "chore: "
+labels: ["type:chore"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Что нужно сделать
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Зачем
+      description: >
+        Какая конкретная боль это снимает. «Так правильно» и «так делают все» —
+        не причина: обвязка без накопленной боли обычно оказывается лишней.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Как поймём, что готово
+      placeholder: Проверяемый признак, а не ощущение
+    validations:
+      required: true
