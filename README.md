@@ -11,7 +11,8 @@
 ## Статус
 
 **Этап 0 из 10.** Кода нет, схема данных не утверждена, продуктовые вопросы открыты.
-Текущий срез — `docs/roadmap.md`, задачи — в GitHub Issues.
+План работ и текущий срез — [GitHub Issues](https://github.com/reddkey/handyge/issues)
+и [доска проекта](https://github.com/users/reddkey/projects/1).
 
 ## Запуск
 
@@ -34,17 +35,12 @@ pnpm install && pnpm dev
 | Как здесь работают | `CONTRIBUTING.md` |
 | Какие бывают документы | `docs/README.md` |
 | Инструкции для Claude Code | `CLAUDE.md` |
-| План этапов | `docs/roadmap.md` |
+| План работ | GitHub Issues и доска проекта |
 
 ## Стек
 
-Мобилка — Expo с prebuild, Expo Router, TanStack Query, Zustand.
-Бэкенд — NestJS, Drizzle, Postgres 16 с PostGIS и btree_gist, Redis с BullMQ.
-Админка — Next.js. Контракт — zod в `packages/contracts`, из него генерируется OpenAPI
-и типы клиента. Монорепа на pnpm workspaces.
-
-Часть решений ещё не утверждена — актуальный список в `docs/product/`
-и в стартовом брифе `docs/project.md`. Утверждённые переезжают в `docs/adr/`.
+Ни одно решение по стеку пока не утверждено. Предложенный набор — в `docs/stack-draft.md`,
+принятые решения по мере разбора появляются в `docs/adr/`.
 
 ## Структура
 
