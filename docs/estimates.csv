@@ -1,2 +1,3 @@
 date,issue,slice,forecast_h,actual_h,ratio,note
 2026-08-12,11,docs-cleanup,1.5,,,"уборка каркаса: -4 документа, снято дублирование roadmap↔issues и стека"
+2026-08-12,13,walking-skeleton-api,4,,,"монорепа, NestJS, postgis, свой миграционный раннер, 3 теста на Testcontainers"

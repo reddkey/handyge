@@ -1,0 +1,27 @@
+name: handyge
+
+services:
+  postgres:
+    # postgis/postgis, не postgres: нужны расширения postgis и btree_gist.
+    # btree_gist требуется для exclusion constraint на пересечение интервалов.
+    image: postgis/postgis:16-3.4
+    container_name: handyge-postgres
+    environment:
+      POSTGRES_USER: handyge
+      POSTGRES_PASSWORD: handyge
+      POSTGRES_DB: handyge
+      # Время в контейнере — UTC. Бизнес-правила считаются в Asia/Tbilisi на границе.
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U handyge -d handyge"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:

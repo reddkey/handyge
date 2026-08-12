@@ -29,7 +29,17 @@
 
 ## Команды
 
-Пока нет. Заполняется на этапе 3 (walking skeleton).
+```
+pnpm install          зависимости (pnpm через corepack, не npm i -g)
+pnpm db:up            postgis в докере
+pnpm db:migrate       применить миграции вперёд
+pnpm db:reset         снести том и поднять заново
+pnpm dev              API на :3000
+pnpm typecheck        tsc --noEmit по всем пакетам
+pnpm test             тесты, поднимают настоящий Postgres — нужен работающий докер
+```
+
+Подробности и разбор поломок — `docs/ops/local-dev.md`.
 
 ## Жёсткие правила кода
 

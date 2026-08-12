@@ -66,3 +66,6 @@ pnpm-debug.log*
 .DS_Store
 .AppleDouble
 .LSOverride
+
+# Claude Code: личные переопределения, общий конфиг остаётся в git
+.claude/settings.local.json
