@@ -1,8 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: Правила работы и DoD
-    url: https://github.com/reddkey/handyge/blob/main/CONTRIBUTING.md
-    about: Процесс, ветки, коммиты, Definition of Done
-  - name: Открытые продуктовые вопросы
-    url: https://github.com/reddkey/handyge/blob/main/docs/product/open-questions.md
-    about: Блокируют доменную модель. Проверить перед заведением задачи по домену
